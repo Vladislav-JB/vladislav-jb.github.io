@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14100b">
+  <title>Кабинет А. С. Пушкина — демонстрационный проект</title>
+  <meta name="description" content="Интерактивная мемориальная комната: художественная реконструкция кабинета А. С. Пушкина. Демонстрационный проект.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage" aria-label="Мемориальная комната">
+
+      <!-- Подлинный вид кабинета-библиотеки (фото Wikimedia Commons) -->
+      <img class="room-photo" src="assets/photo/web/room-bg.jpg"
+           alt="Кабинет-библиотека: книжные стеллажи, письменный стол, красное кресло">
+
+      <!-- Хотспоты на реальных предметах фотографии -->
+      <button class="hotspot" data-target="books" style="--x:17%;--y:21%" aria-label="Книжная полка">
+        <span class="dot"></span><span class="ring"></span><span class="hs-label">Книжная полка</span>
+      </button>
+      <button class="hotspot" data-target="portrait" style="--x:39%;--y:16%" aria-label="Портрет Пушкина">
+        <span class="dot"></span><span class="ring"></span><span class="hs-label">Портрет</span>
+      </button>
+      <button class="hotspot" data-target="clock" style="--x:37%;--y:31%" aria-label="Часы и эпоха">
+        <span class="dot"></span><span class="ring"></span><span class="hs-label">Часы и эпоха</span>
+      </button>
+      <button class="hotspot" data-target="desk" style="--x:36%;--y:48%" aria-label="Письменный стол">
+        <span class="dot"></span><span class="ring"></span><span class="hs-label">Письменный стол</span>
+      </button>
+      <button class="hotspot" data-target="audio" style="--x:62%;--y:47%" aria-label="Аудиозона">
+        <span class="dot"></span><span class="ring"></span><span class="hs-label">Аудиозона</span>
+      </button>
+
+      <!-- Тёплый свет комнаты -->
+      <div class="light" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Подсказка -->
+  <div class="hint" id="hint" role="status" aria-live="polite"></div>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+      <div class="modal-media"><img id="modal-img" src="" alt=""></div>
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <div id="modal-text"></div>
+        <button class="audio-btn" id="audio-btn" hidden>
+          <span class="audio-icon">▶</span><span class="audio-label">Слушать отрывок</span>
+        </button>
+        <p class="audio-fallback" id="audio-fallback" hidden>
+          В этом браузере нет русского голоса — прочитайте отрывок текстом выше.
+        </p>
+        <button class="back-btn" id="back-btn">← Вернуться к комнате</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-label">Демонстрационный проект</div>
+  <div class="credits">Фото: Wikimedia Commons · CC BY-SA 4.0</div>
+  <div class="disclaimer">Художественная реконструкция. Не является подлинным кабинетом А. С. Пушкина.</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -206,7 +206,8 @@ const W=[
  ['doma-krasnodar','Дом 23','Загородные дома под ключ в Краснодаре'],
  ['kalendari','Календари.про','Квартальные календари для компаний'],
  ['internet-magazin-pitstsy','Пицца «Печка»','Замороженная пицца с доставкой, партнёрская программа'],
- ['aimana-ochki','aimana — солнцезащитные очки','Магазин очков с защитой UV400, заказ на Wildberries']
+ ['aimana-ochki','aimana — солнцезащитные очки','Магазин очков с защитой UV400, заказ на Wildberries'],
+ ['pushkin','Кабинет А. С. Пушкина','Музейная комната: 5 объектов и аудиозона']
 ];
 document.getElementById('g').innerHTML=W.map(([r,n,d])=>`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot"><img src="img/${r}.jpg" alt="${n}" loading="lazy"></div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});

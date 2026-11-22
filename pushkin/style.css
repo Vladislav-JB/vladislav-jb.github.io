@@ -1,0 +1,249 @@
+:root{
+  --gold:#c8a86a;
+  --gold-2:#e8cf8a;
+  --paper:#f2e8d2;
+  --bg:#14100b;
+  --shadow:0 18px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:Georgia,'Times New Roman',serif;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- сцена ---------- */
+.viewport{
+  position:fixed;inset:0;overflow:hidden;
+  touch-action:none;               /* ручное перетаскивание на тач-экранах */
+  -webkit-user-select:none;user-select:none;
+}
+.viewport.pannable{cursor:grab}
+.viewport.pannable.dragging{cursor:grabbing}
+.stage{
+  position:absolute;left:50%;top:50%;
+  width:1200px;height:800px;
+  transform-origin:center center;
+  /* scale + панорама задаются из JS через CSS-переменные */
+  transform:translate(-50%,-50%) translate(var(--panX,0px),var(--panY,0px)) scale(var(--s,1));
+  background:#14100b;
+  overflow:hidden;
+  box-shadow:0 0 140px rgba(0,0,0,.85) inset;
+}
+.room-photo{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:block;
+  user-select:none;-webkit-user-drag:none;
+}
+/* тёплый виньеточный свет поверх фото */
+.light{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 52%, rgba(10,6,3,.42) 100%);
+}
+
+/* ---------- хотспоты ---------- */
+.hotspot{
+  position:absolute;left:var(--x);top:var(--y);
+  width:56px;height:56px;              /* зона нажатия ≥48px */
+  transform:translate(-50%,-50%) scale(var(--inv,1));
+  display:grid;place-items:center;z-index:5;
+}
+.hotspot .dot{
+  width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,var(--gold-2),var(--gold));
+  box-shadow:0 0 0 3px rgba(200,168,106,.35),0 0 18px rgba(255,210,130,.9);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.hotspot .ring{
+  position:absolute;inset:8px;border-radius:50%;
+  border:2px solid rgba(232,207,138,.75);
+  animation:pulse 2.4s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.hotspot:hover .dot,.hotspot:focus-visible .dot{transform:scale(1.35)}
+.hotspot:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:50%}
+
+/* пузырьк-подсказка над точкой (масштабируется вместе с точкой через --inv) */
+.hs-label{
+  position:absolute;left:50%;bottom:calc(100% + 4px);
+  transform:translate(-50%,6px);
+  transform-origin:center bottom;
+  background:rgba(20,14,8,.92);border:1px solid rgba(200,168,106,.55);
+  color:var(--paper);font-size:13px;line-height:1;letter-spacing:.02em;
+  padding:8px 12px;border-radius:99px;white-space:nowrap;
+  opacity:0;pointer-events:none;z-index:6;
+  transition:opacity .22s ease,transform .22s ease;
+  backdrop-filter:blur(4px);
+}
+.hotspot:hover .hs-label,.hotspot:focus .hs-label,.hotspot:focus-visible .hs-label{
+  opacity:1;transform:translate(-50%,0);
+}
+
+/* выбранная (активная) точка заметнее */
+.hotspot.active .dot{
+  transform:scale(1.5);
+  background:radial-gradient(circle at 35% 35%,#fff,var(--gold-2));
+  box-shadow:0 0 0 4px rgba(232,207,138,.55),0 0 26px rgba(255,214,130,1);
+}
+.hotspot.active .ring{
+  animation:none;opacity:.95;transform:scale(1.2);
+  border-color:rgba(255,236,180,.95);border-width:2.5px;
+}
+.hotspot.active .hs-label{
+  opacity:1;transform:translate(-50%,0);
+  background:rgba(40,28,14,.95);border-color:rgba(232,207,138,.85);
+}
+
+/* ---------- подсказка ---------- */
+.hint{
+  position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);
+  background:rgba(20,14,8,.9);border:1px solid rgba(200,168,106,.5);
+  color:var(--paper);padding:9px 18px;border-radius:99px;
+  font-size:15px;letter-spacing:.03em;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:40;white-space:nowrap;
+  backdrop-filter:blur(4px);
+}
+.hint.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- модальное окно ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(8,5,3,.74);
+  backdrop-filter:blur(6px);animation:fade .3s ease;
+}
+.modal-card{
+  position:relative;width:min(880px,96vw);max-height:92vh;overflow:auto;
+  background:linear-gradient(180deg,#241a10,#171009);
+  border:1px solid rgba(200,168,106,.55);border-radius:16px;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:1.05fr 1fr;
+  animation:pop .38s cubic-bezier(.2,.8,.3,1.1);
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.modal-media{background:#140d07;min-height:280px}
+.modal-media img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:14px}
+.modal-body h2{font-size:clamp(22px,3vw,30px);color:var(--gold-2);letter-spacing:.01em;line-height:1.15}
+.modal-body p{font-size:16px;line-height:1.62;color:#e6dcc6}
+.modal-body ul{margin:2px 0 0 18px;line-height:1.6;color:#e6dcc6}
+.modal-body li{margin:4px 0}
+.modal-close{
+  position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;
+  background:rgba(0,0,0,.5);color:var(--paper);font-size:26px;line-height:1;z-index:2;
+  transition:background .2s,transform .2s;
+}
+.modal-close:hover{background:rgba(0,0,0,.72);transform:rotate(90deg)}
+.back-btn{
+  margin-top:auto;align-self:flex-start;padding:11px 20px;border-radius:99px;
+  border:1px solid rgba(200,168,106,.6);color:var(--gold-2);font-size:15px;
+  transition:background .2s,transform .2s;
+}
+.back-btn:hover{background:rgba(200,168,106,.14);transform:translateX(-2px)}
+.audio-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:99px;
+  background:linear-gradient(180deg,#8a6a25,#6a4a18);color:#fff;font-size:15px;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;
+}
+.audio-btn[hidden]{display:none}
+.audio-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.audio-btn.playing{background:linear-gradient(180deg,#7a2f2f,#5a1f1f)}
+.audio-icon{font-size:13px}
+.audio-fallback{
+  font-size:14.5px;line-height:1.55;color:#d9cba9;
+  background:rgba(200,168,106,.1);border:1px dashed rgba(200,168,106,.5);
+  padding:10px 14px;border-radius:10px;
+}
+.audio-fallback[hidden]{display:none}
+
+/* ---------- подписи ---------- */
+.demo-label{
+  position:fixed;left:16px;top:14px;z-index:50;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(232,207,138,.9);background:rgba(20,14,8,.6);
+  border:1px solid rgba(200,168,106,.4);padding:6px 12px;border-radius:99px;
+  backdrop-filter:blur(3px);
+}
+.credits{
+  position:fixed;left:16px;bottom:14px;z-index:50;
+  font-size:11px;color:rgba(230,220,200,.55);
+  background:rgba(20,14,8,.45);padding:4px 9px;border-radius:99px;
+  backdrop-filter:blur(3px);
+}
+.disclaimer{
+  position:fixed;right:16px;bottom:14px;z-index:50;max-width:340px;text-align:right;
+  font-size:11.5px;line-height:1.4;color:rgba(230,220,200,.62);
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width:760px){
+  /* модальное окно — на весь экран, шапка с крестиком всегда видна,
+     текст прокручивается внутри */
+  .modal{padding:0;place-items:stretch}
+  .modal-card{
+    width:100%;max-width:none;height:100%;max-height:none;
+    border-radius:0;border:0;
+    display:flex;flex-direction:column;overflow:hidden;
+    animation:fade .28s ease;
+  }
+  .modal-media{
+    position:relative;flex:0 0 auto;
+    min-height:0;height:34vh;max-height:260px;
+  }
+  .modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .modal-body{
+    flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:20px 18px calc(28px + env(safe-area-inset-bottom));
+    gap:13px;
+  }
+  .modal-close{
+    position:absolute;
+    right:calc(10px + env(safe-area-inset-right));
+    top:calc(10px + env(safe-area-inset-top));
+    width:48px;height:48px;font-size:28px;
+    background:rgba(10,6,3,.78);
+    box-shadow:0 4px 14px rgba(0,0,0,.5);
+  }
+  .back-btn,.audio-btn{
+    min-height:48px;                  /* удобно для пальца */
+    align-self:stretch;justify-content:center;
+    font-size:16px;padding:13px 20px;
+  }
+  .demo-label{
+    top:calc(10px + env(safe-area-inset-top));
+    left:calc(10px + env(safe-area-inset-left));
+  }
+  .credits{
+    left:calc(10px + env(safe-area-inset-left));
+    bottom:calc(10px + env(safe-area-inset-bottom));
+  }
+  .disclaimer{display:none}
+  .hint{
+    bottom:calc(58px + env(safe-area-inset-bottom));
+    left:calc(50% + env(safe-area-inset-left));
+    font-size:13.5px;max-width:92vw;white-space:normal;text-align:center;
+    padding:10px 16px;
+  }
+  /* точки на тач-устройствах: пузырьки-подсказки видны всегда
+     (ховера нет), зона нажатия ≥48px — уже задано у .hotspot */
+  .hs-label{
+    font-size:12.5px;padding:7px 10px;
+    opacity:1;transform:translate(-50%,0);   /* всегда читаемы на тач */
+  }
+}
+@media (max-width:420px){
+  .demo-label{font-size:10px;padding:5px 9px;letter-spacing:.1em;max-width:56vw;white-space:normal;line-height:1.35}
+  .credits{font-size:9.5px;padding:3px 7px;max-width:60vw}
+  .modal-media{height:30vh;max-height:210px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
