@@ -167,7 +167,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 
 <script>
 const W=[
- ['evakuator','Эвакуатор «Буксир»','Лендинг службы эвакуации 24/7'],
+ ['salon-krasoty','Салон красоты «Румянец»','Демо-сайт салона красоты по образцу nezhneeshelka.ru'],
  ['avtomehanik','Автомеханик «AUTO-HELP»','Выездной мастер 24/7'],
  ['salyuty','Пиротехника «Небосвод»','Оптовый каталог салютов с фильтрами'],
  ['game-provider','Vorotan Games','Игровой провайдер, 3 языка'],
@@ -208,7 +208,7 @@ const W=[
  ['internet-magazin-pitstsy','Пицца «Печка»','Замороженная пицца с доставкой, партнёрская программа'],
  ['aimana-ochki','aimana — солнцезащитные очки','Магазин очков с защитой UV400, заказ на Wildberries'],
   ['pushkin','Кабинет А. С. Пушкина','Музейная комната: 5 объектов и аудиозона'],
-  ['salon-krasoty','Салон красоты «Румянец»','Демо-сайт салона красоты по образцу nezhneeshelka.ru']
+ ['evakuator','Эвакуатор «Буксир»','Лендинг службы эвакуации 24/7']
 ];
 document.getElementById('g').innerHTML=W.map(([r,n,d])=>{const shot=r==='salon-krasoty'?`<iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" style="width:100%;height:100%;border:0;display:block;pointer-events:none"></iframe>`:`<img src="img/${r}.jpg" alt="${n}" loading="lazy">`;return`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot">${shot}</div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`}).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
