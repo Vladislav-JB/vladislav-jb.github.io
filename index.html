@@ -225,7 +225,8 @@ const W=[
   ['pushkin','Кабинет А. С. Пушкина','Музейная комната: 5 объектов и аудиозона'],
  ['evakuator','Эвакуатор «Буксир»','Лендинг службы эвакуации 24/7']
 ];
-document.getElementById('g').innerHTML=W.map(([r,n,d])=>{const shot=r==='salon-krasoty'||r==='game-provider'?`<iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" class="shot__desktop" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe>`:r==='ledger-engine'?`<div class="mock"><div class="mock-browser"><div class="mock-bar"><i></i><i></i><i></i><span>web-atelie.ru/ledger-engine</span></div><div class="mock-view"><iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe></div></div><div class="mock-phone"><div class="screen"><iframe src="/${r}/" loading="eager" scrolling="no" title="${n} — мобильная версия" style="width:390px;height:844px;border:0;pointer-events:none"></iframe></div><div class="mock-island"></div></div></div>`:`<img src="img/${r}.jpg" alt="${n}" loading="lazy">`;return`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot">${shot}</div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`}).join('');
+const MOCKS=['zapiska','yurist-bankrotstvo','ugaday-pesnyu','tilde-tilda-stolovoy','tehpark','taxi-mezhgorod','stroy-snab','stroiteli-domov','shinomontazh','salyuty','remont-kvartir','podolog','parikmaherskaya','oblachnyy-servis','niderlandskiy-yazyk','neyrosetey-prodazhi-samoletov','nedvizhimost','metallo-konstruktsiyam','mebel-na-zakaz','mebel-magazin','manikyur','ledger-engine','krasivye-nomera','kondicionery','kalendari','internet-shop','internet-magazin-pitstsy','evakuator','doma-krasnodar','cvety','coworking','butik-stomatologiya','barmenskaya-shkola','balans','avtomehanik','avto-iz-kitaya','avto-iz-azii','atelie','ai-novosti'];
+document.getElementById('g').innerHTML=W.map(([r,n,d])=>{const shot=r==='salon-krasoty'||r==='game-provider'?`<iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" class="shot__desktop" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe>`:MOCKS.includes(r)?`<div class="mock"><div class="mock-browser"><div class="mock-bar"><i></i><i></i><i></i><span>web-atelie.ru/${r}</span></div><div class="mock-view"><iframe src="/${r}/" loading="lazy" scrolling="no" title="${n}" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe></div></div><div class="mock-phone"><div class="screen"><iframe src="/${r}/" loading="lazy" scrolling="no" title="${n} — мобильная версия" style="width:390px;height:844px;border:0;pointer-events:none"></iframe></div><div class="mock-island"></div></div></div>`:`<img src="img/${r}.jpg" alt="${n}" loading="lazy">`;return`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot">${shot}</div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`}).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
@@ -247,41 +248,48 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script>
 (function mockEngine(){
-  var view=document.querySelector('.mock-view');
-  if(!view)return;
-  var desk=view.querySelector('iframe');
-  var phone=document.querySelector('.mock-phone .screen iframe');
-  if(!desk||!phone)return;
-  var screen=phone.parentElement;
-  function fit(){
-    var vw=view.clientWidth,vh=view.clientHeight;
-    if(vw>0){var s=vw/1440;desk.style.zoom=String(s);desk.style.height=Math.ceil(vh/s)+'px';}
-    var pw=screen.clientWidth,ph=screen.clientHeight;
-    if(pw>0){var s2=pw/390;phone.style.zoom=String(s2);phone.style.height=Math.ceil(ph/s2)+'px';}
-  }
-  fit();
-  window.addEventListener('resize',fit);
-  setTimeout(fit,600);
-  setTimeout(fit,2500);
-  var y=0,started=false;
-  function tick(){
-    try{
-      var w=phone.contentWindow,d=phone.contentDocument;
-      if(w&&d&&d.documentElement){
-        d.documentElement.style.scrollBehavior='auto';
-        var max=Math.max(d.body?d.body.scrollHeight:0,d.documentElement.scrollHeight)-w.innerHeight;
-        y+=3.2;
-        if(max<=0||y>max)y=0;
-        w.scrollTo(0,y);
-      }
-    }catch(e){}
-    requestAnimationFrame(tick);
-  }
-  var card=view.closest('.card');
-  if(card&&'IntersectionObserver' in window){
-    var mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;requestAnimationFrame(tick);}})},{threshold:.1});
-    mio.observe(card);
-  }else{requestAnimationFrame(tick);}
+  [].slice.call(document.querySelectorAll('.mock')).forEach(function(mock){
+    var view=mock.querySelector('.mock-view');
+    var desk=view?view.querySelector('iframe'):null;
+    var phone=mock.querySelector('.mock-phone .screen iframe');
+    if(!desk||!phone)return;
+    var deskSrc=desk.getAttribute('src'),phoneSrc=phone.getAttribute('src');
+    var screen=phone.parentElement;
+    function fit(){
+      var vw=view.clientWidth,vh=view.clientHeight;
+      if(vw>0){var s=vw/1440;desk.style.zoom=String(s);desk.style.height=Math.ceil(vh/s)+'px';}
+      var pw=screen.clientWidth,ph=screen.clientHeight;
+      if(pw>0){var s2=pw/390;phone.style.zoom=String(s2);phone.style.height=Math.ceil(ph/s2)+'px';}
+    }
+    fit();
+    window.addEventListener('resize',fit);
+    setTimeout(fit,600);
+    setTimeout(fit,2500);
+    var y=0,raf=null;
+    function tick(){
+      raf=null;
+      try{
+        var w=phone.contentWindow,d=phone.contentDocument;
+        if(w&&d&&d.documentElement){
+          d.documentElement.style.scrollBehavior='auto';
+          var max=Math.max(d.body?d.body.scrollHeight:0,d.documentElement.scrollHeight)-w.innerHeight;
+          y+=3.2;
+          if(max<=0||y>max)y=0;
+          w.scrollTo(0,y);
+        }
+      }catch(e){}
+      raf=requestAnimationFrame(tick);
+    }
+    function start(){if(raf===null)raf=requestAnimationFrame(tick);}
+    function stop(){if(raf!==null){cancelAnimationFrame(raf);raf=null;}}
+    function load(){if(desk.getAttribute('src')!==deskSrc)desk.setAttribute('src',deskSrc);if(phone.getAttribute('src')!==phoneSrc)phone.setAttribute('src',phoneSrc);}
+    function unload(){if(desk.getAttribute('src')!=='about:blank')desk.setAttribute('src','about:blank');if(phone.getAttribute('src')!=='about:blank')phone.setAttribute('src','about:blank');}
+    var card=mock.closest('.card');
+    if(card&&'IntersectionObserver' in window){
+      var mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();start();}else{stop();unload();}})},{rootMargin:'400px',threshold:0});
+      mio.observe(card);
+    }else{load();start();}
+  });
 })();
 </script>
 </body>
