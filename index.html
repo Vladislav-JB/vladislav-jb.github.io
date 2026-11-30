@@ -69,6 +69,20 @@ h2{font:400 clamp(38px,5vw,64px)/1.05 Forum}
 .card .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
 .card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
 .card .shot .shot__desktop{position:absolute;top:0;left:0;transform-origin:top left}
+.card .shot .mock{position:absolute;inset:0;background:radial-gradient(130% 110% at 25% -10%,#144034 0%,#0b2a22 55%,#082019 100%)}
+.card .shot .mock-browser{position:absolute;left:2.5%;top:4%;width:76%;height:84%;border-radius:7px;overflow:hidden;background:#0a0f0d;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.card .shot .mock-bar{flex:none;height:15px;background:#f4f4f4;display:flex;align-items:center;gap:3px;padding:0 7px}
+.card .shot .mock-bar i{width:5px;height:5px;border-radius:50%;flex:none}
+.card .shot .mock-bar i:nth-child(1){background:#ff5f57}
+.card .shot .mock-bar i:nth-child(2){background:#febc2e}
+.card .shot .mock-bar i:nth-child(3){background:#28c840}
+.card .shot .mock-bar span{margin-left:7px;font-size:6px;line-height:1;color:#9a9a9a;background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.card .shot .mock-view{position:relative;flex:1;overflow:hidden;background:#0a0f0d}
+.card .shot .mock-view iframe{position:absolute;top:0;left:0;border:0;pointer-events:none}
+.card .shot .mock-phone{position:absolute;right:1.5%;top:24%;bottom:-6%;width:21.5%;background:linear-gradient(#1b1b1d,#0e0e10);border:1px solid #2c2c30;border-radius:16px;padding:7px 4px;box-shadow:0 16px 34px rgba(0,0,0,.55);z-index:2}
+.card .shot .mock-phone .screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:11px;background:#0a0f0d}
+.card .shot .mock-phone .screen iframe{position:absolute;top:0;left:0;border:0;pointer-events:none}
+.card .shot .mock-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:6px;background:#0b0b0c;border-radius:5px;z-index:3}
 .card:hover .shot img{transform:scale(1.05)}
 .card .t{padding:18px 20px 20px}
 .card h3{font:400 24px Forum;color:var(--tx)}
@@ -211,7 +225,7 @@ const W=[
   ['pushkin','Кабинет А. С. Пушкина','Музейная комната: 5 объектов и аудиозона'],
  ['evakuator','Эвакуатор «Буксир»','Лендинг службы эвакуации 24/7']
 ];
-document.getElementById('g').innerHTML=W.map(([r,n,d])=>{const shot=r==='salon-krasoty'||r==='game-provider'?`<iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" class="shot__desktop" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe>`:`<img src="img/${r}.jpg" alt="${n}" loading="lazy">`;return`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot">${shot}</div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`}).join('');
+document.getElementById('g').innerHTML=W.map(([r,n,d])=>{const shot=r==='salon-krasoty'||r==='game-provider'?`<iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" class="shot__desktop" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe>`:r==='ledger-engine'?`<div class="mock"><div class="mock-browser"><div class="mock-bar"><i></i><i></i><i></i><span>web-atelie.ru/ledger-engine</span></div><div class="mock-view"><iframe src="/${r}/" loading="eager" scrolling="no" title="${n}" style="width:1440px;height:900px;border:0;pointer-events:none"></iframe></div></div><div class="mock-phone"><div class="screen"><iframe src="/${r}/" loading="eager" scrolling="no" title="${n} — мобильная версия" style="width:390px;height:844px;border:0;pointer-events:none"></iframe></div><div class="mock-island"></div></div></div>`:`<img src="img/${r}.jpg" alt="${n}" loading="lazy">`;return`<a class="card rv" href="/${r}/" target="_blank" rel="noopener"><div class="shot">${shot}</div><div class="t"><h3>${n}</h3><p>${d}</p><span class="go">Открыть сайт →</span></div></a>`}).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
@@ -229,6 +243,45 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   window.addEventListener('resize', run);
   setTimeout(run, 500);
   setTimeout(run, 2000);
+})();
+</script>
+<script>
+(function mockEngine(){
+  var view=document.querySelector('.mock-view');
+  if(!view)return;
+  var desk=view.querySelector('iframe');
+  var phone=document.querySelector('.mock-phone .screen iframe');
+  if(!desk||!phone)return;
+  var screen=phone.parentElement;
+  function fit(){
+    var vw=view.clientWidth,vh=view.clientHeight;
+    if(vw>0){var s=vw/1440;desk.style.zoom=String(s);desk.style.height=Math.ceil(vh/s)+'px';}
+    var pw=screen.clientWidth,ph=screen.clientHeight;
+    if(pw>0){var s2=pw/390;phone.style.zoom=String(s2);phone.style.height=Math.ceil(ph/s2)+'px';}
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  setTimeout(fit,600);
+  setTimeout(fit,2500);
+  var y=0,started=false;
+  function tick(){
+    try{
+      var w=phone.contentWindow,d=phone.contentDocument;
+      if(w&&d&&d.documentElement){
+        d.documentElement.style.scrollBehavior='auto';
+        var max=Math.max(d.body?d.body.scrollHeight:0,d.documentElement.scrollHeight)-w.innerHeight;
+        y+=2.2;
+        if(max<=0||y>max)y=0;
+        w.scrollTo(0,y);
+      }
+    }catch(e){}
+    requestAnimationFrame(tick);
+  }
+  var card=view.closest('.card');
+  if(card&&'IntersectionObserver' in window){
+    var mio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;requestAnimationFrame(tick);}})},{threshold:.1});
+    mio.observe(card);
+  }else{requestAnimationFrame(tick);}
 })();
 </script>
 </body>
