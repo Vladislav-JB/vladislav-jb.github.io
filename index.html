@@ -270,7 +270,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
       if(w&&d&&d.documentElement){
         d.documentElement.style.scrollBehavior='auto';
         var max=Math.max(d.body?d.body.scrollHeight:0,d.documentElement.scrollHeight)-w.innerHeight;
-        y+=2.2;
+        y+=3.2;
         if(max<=0||y>max)y=0;
         w.scrollTo(0,y);
       }
