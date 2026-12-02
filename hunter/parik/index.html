@@ -404,7 +404,8 @@ async function load() {
   const niche = m.niche || '';
   document.getElementById('title').textContent = niche ? 'Hunter Works — ' + niche : 'Hunter Works';
   const nl = document.getElementById('nicheLink');
-  if (niche === 'маникюр') { nl.textContent = '← Мебель'; nl.href = '../'; nl.style.display = ''; }
+  // маникюр и парикмахерская лежат в подпапках — назад к мебели («Маникюр →» из корня работает только на /hunter/)
+  if (niche === 'маникюр' || niche === 'парикмахерская') { nl.textContent = '← Мебель'; nl.href = '../'; nl.style.display = ''; }
   else if (niche) { nl.textContent = 'Маникюр →'; nl.href = 'manicure/'; nl.style.display = ''; }
   // вид восстанавливается после обновления страницы (правило 16.11.2026: сброса больше нет)
   let saved = {};
