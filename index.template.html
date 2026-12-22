@@ -54,6 +54,11 @@ h1 span,h2 span{color:var(--ac)}
 .btn{display:inline-block;margin-top:40px;padding:20px 34px;border-radius:999px;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--b1),var(--b2));color:var(--bg);box-shadow:0 0 30px rgba(255,200,90,.35);transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(255,200,90,.55)}
 .btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac);box-shadow:none}
+.btn.ghost:hover{box-shadow:0 0 26px rgba(224,187,98,.25)}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.hero-actions .btn{margin-top:0}
+.center-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+.center-cta .btn{margin-top:0}
 
 /* sections */
 section{padding:110px 0}
@@ -109,6 +114,8 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
  .hero{padding:220px 16px 50px}.crest{height:130px}
  .rule{letter-spacing:.18em;gap:10px}
  section{padding:70px 0}.wrap{padding:0 16px}
+ .hero-actions,.center-cta{flex-direction:column}
+ .hero-actions .btn,.center-cta .btn{padding:16px 24px;font-size:15px;text-align:center}
 }
 </style>
 </head>
@@ -125,7 +132,10 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   <h1>Сайты, которые <span>выделяют</span><br>бизнес на фоне остальных</h1>
   <div class="rule">Ваш сайт — это ваш статус</div>
   <p class="lead">Премиальный дизайн, детали, которые создают впечатление.</p>
-  <a class="btn" href="#works">Смотреть проекты</a>
+  <div class="hero-actions">
+    <a class="btn" href="#works">Смотреть проекты</a>
+    <a class="btn ghost" href="/ai/">Техническое сопровождение и AI</a>
+  </div>
 </div>
 
 <section id="works"><div class="wrap">
@@ -153,17 +163,38 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   </div>
 </div></section>
 
+<section id="tech"><div class="wrap">
+  <div class="sh rv"><div class="rule">Техническое сопровождение · AI-автоматизация</div><h2>Не только <span>сайты</span></h2>
+  <p>Один технический специалист для повседневных ИТ-задач и автоматизации бизнеса. Более 20 лет в ИТ-инфраструктуре и поддержке.</p></div>
+  <div class="feat">
+    <div class="f rv"><b>ИТ</b><h3>Техподдержка</h3><p>Диагностика и устранение проблем, рабочие места, доступы, сети и сервисы.</p></div>
+    <div class="f rv"><b>Make</b><h3>Автоматизация</h3><p>Сценарии Make и n8n: заявки, уведомления, отчёты, обработка документов.</p></div>
+    <div class="f rv"><b>API</b><h3>Интеграции</h3><p>Связываю сервисы через API и вебхуки, настраиваю ботов и обмен данными.</p></div>
+    <div class="f rv"><b>AI</b><h3>AI-ассистенты</h3><p>Прототипы ассистентов для сайта и сотрудников, транскрибация звонков.</p></div>
+  </div>
+  <div class="center-cta">
+    <a class="btn" href="/ai/">Подробнее об услуге</a>
+    <a class="btn ghost" href="https://t.me/mrJB555" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</div></section>
+
 <section id="order"><div class="wrap">
   <div class="cta rv">
     <img src="img/lily3d.png" alt="">
     <h2>Выделите свой <span>бизнес</span></h2>
     <p>Расскажите о вашем деле — пришлю бесплатное демо первого экрана вашего будущего сайта.</p>
-    <div class="row">{{CONTACTS}}</div>
+    <div class="row">
+      <a class="btn" href="https://t.me/mrJB555" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn ghost" href="mailto:mr.jb555@gmail.com">mr.jb555@gmail.com</a>
+    </div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Веб-ателье · web-atelie.ru</div></footer>
+<footer><div class="wrap">
+  <div>© 2026 Веб-ателье · web-atelie.ru</div>
+  <div style="margin-top:8px"><a href="/ai/" style="color:var(--ac)">Техническое сопровождение и AI-автоматизация</a> · <a href="https://t.me/mrJB555" target="_blank" rel="noopener" style="color:var(--ac)">Telegram @mrJB555</a></div>
+</div></footer>
 
 <script>
 const W=[
