@@ -97,6 +97,12 @@
       <button class="chip on" data-f="all">Все</button>
       <button class="chip" data-f="nosite">Без сайта</button>
       <button class="chip" data-f="notsent">Ещё не отправлено</button>
+      <select id="fHeat" style="border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:16px;background:var(--card)">
+        <option value="">все</option>
+        <option value="🔥">🔥</option>
+        <option value="🟡">🟡</option>
+        <option value="⚪">⚪</option>
+      </select>
       <span style="flex:1"></span>
       <label style="font-size:13px;color:var(--soft)">Статус
         <select id="fStatus">
@@ -162,7 +168,12 @@
 const STATUSES = ['Новый', 'Отправлено', 'Ещё не отправлено'];
 const ST_COLORS = { 'Новый': '#c9d3da', 'Отправлено': '#2f9e44', 'Ещё не отправлено': '#4dabf7' };
 let DATA = null, ACC = 'парикмахерскую';
-let filter = 'all', fStatus = 'Новый', fSort = 'idx';
+let filter = 'all', fStatus = 'Новый', fSort = 'idx', fHeat = '';
+
+// правка 07.12.2026: «видео-ролик» вместо «скриншота». Кому сообщение ушло до этой минуты —
+// остаётся старый текст (клиент реально получил скриншот); кто отправлен позже — новый текст
+const MSG_CUTOFF = Date.parse('2026-12-07T09:15:56Z');
+const oldMsg = c => c.st === 'Отправлено' && (!c.stUpd || Date.parse(c.stUpd) < MSG_CUTOFF);
 
 const tpl = (c, street) => {
   const first = c.hasSite
@@ -178,7 +189,7 @@ ${first} Часть клиентов, которые ищут ${c.niche || ACC} 
 
 Также можно автоматизировать рутину: запись клиентов, напоминания о визитах и ответы на частые вопросы. Это поможет меньше времени тратить на переписку и звонки, снизить количество пропущенных визитов и уделять больше внимания клиентам.
 
-Вот скриншот примера сайта!`;
+${oldMsg(c) ? 'Вот скриншот примера сайта!' : 'Вот видео-ролик примера сайта!'}`;
 };
 
 function streetOf(c) {
@@ -222,6 +233,18 @@ function siteOf(c) {
   if (b) return b.url;
   const s = (c.socialLinks || []).filter(Boolean).find(l => l.type === 'link' || l.type === 'site');
   return s ? s.href : null;
+}
+
+// Тепло источника (метка на карточке): 🔥 горячий / 🟡 тёплый / ⚪ холодный
+function heatTier(c) {
+  const revs = ((c.reviewSnippets || []).join(' ')).toLowerCase();
+  // строгий критерий 28.11.2026: 🔥 только при ЯВНОМ пожелании сайта/онлайн-записи/портфолио
+  const hasReviewSignal = /нет (?:своего )?сайта|сайта нет|сайт не работает|не работает сайт|нет онлайн[- ]?запис|нет записи онлайн|онлайн[- ]?запис[ья]?[^\n]{0,15}(?:нет|отсутств|невозмож|не работает)|запись онлайн[^\n]{0,15}(?:нет|отсутств|невозмож|не работает)|запис[^\n]{0,15}онлайн[^\n]{0,20}(?:нет|отсутств|невозмож)|невозможна онлайн|не могу записаться онлайн|не получается записаться онлайн|отсутствует (?:сайт|онлайн)|не (?:имеется|предусмотрена) онлайн|не (?:имеет|имеется) сайта|не наш[елла][^\n]{0,30}сайт|хотел[ао]?[^\n]{0,40}(?:сайт|онлайн|портфолио)|хотелось[^\n]{0,50}(?:сайт|онлайн|посмотреть|портфолио)|хочу[^\n]{0,40}(?:сайт|онлайн|портфолио)|(?:было|стоило) бы[^\n]{0,50}(?:сайт|онлайн)|нужен[^\n]{0,25}сайт|нужна[^\n]{0,35}онлайн|надо[^\n]{0,25}сайт|жаль[^\n]{0,50}(?:нет|отсутств)|посмотреть (?:работы|портфолио|примеры)|показать (?:работы|портфолио)|нет возможности записаться/i.test(revs);
+  if (hasReviewSignal) return { emoji: '🔥', label: 'горячий', tier: 'hot' };
+  const hasSite = !!siteOf(c);
+  const hasVk = !!(c.socialLinks || []).filter(Boolean).find(l => l.type === 'vkontakte' && l.href);
+  if (!hasSite && !hasVk) return { emoji: '🟡', label: 'тёплый', tier: 'warm' };
+  return { emoji: '⚪', label: 'холодный', tier: 'cold' };
 }
 
 function hasBooking(c) {
@@ -386,7 +409,8 @@ async function load() {
   const niche = m.niche || '';
   document.getElementById('title').textContent = niche ? 'Hunter Works — ' + niche : 'Hunter Works';
   const nl = document.getElementById('nicheLink');
-  if (niche === 'маникюр') { nl.textContent = '← Мебель'; nl.href = '../'; nl.style.display = ''; }
+  // маникюр и парикмахерская лежат в подпапках — назад к мебели («Маникюр →» из корня работает только на /hunter/)
+  if (niche === 'маникюр' || niche === 'парикмахерская') { nl.textContent = '← Мебель'; nl.href = '../'; nl.style.display = ''; }
   else if (niche) { nl.textContent = 'Маникюр →'; nl.href = 'manicure/'; nl.style.display = ''; }
   // вид восстанавливается после обновления страницы (правило 16.11.2026: сброса больше нет)
   let saved = {};
@@ -394,8 +418,10 @@ async function load() {
   filter = saved.filter || 'all';
   fStatus = saved.fStatus !== undefined && saved.fStatus !== null ? saved.fStatus : 'Новый';
   fSort = saved.fSort || 'idx';
+  fHeat = saved.fHeat || '';
   document.getElementById('fStatus').value = fStatus;
   document.getElementById('fSort').value = fSort;
+  document.getElementById('fHeat').value = fHeat;
   document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.f === filter));
   const st = Object.assign({}, DATA.statuses || {}, loadLocalStatuses());
   DATA.statuses = st;
@@ -403,6 +429,7 @@ async function load() {
     c.hasSite = !!siteOf(c);
     c.channels = channelsOf(c);
     c.st = (st[c.id] || {}).status || 'Новый';
+    c.stUpd = (st[c.id] || {}).updated || '';
     c.street = streetOf(c);
   });
   renderCounters();
@@ -413,6 +440,7 @@ async function load() {
   if (await syncFromServer()) {
     DATA.companies.forEach(c => {
       c.st = (DATA.statuses[c.id] || {}).status || 'Новый';
+      c.stUpd = (DATA.statuses[c.id] || {}).updated || '';
     });
     renderCounters();
     render();
@@ -447,6 +475,7 @@ function visible() {
   if (filter === 'nosite') cs = cs.filter(c => !c.hasSite || c.siteDead);
   if (filter === 'notsent') cs = cs.filter(c => c.st === 'Ещё не отправлено');
   if (fStatus) cs = cs.filter(c => c.st === fStatus);
+  if (fHeat) cs = cs.filter(c => heatTier(c).emoji === fHeat);
   if (fSort === 'vk' || fSort === 'max') {
     // канал первым — но только среди неотправленных; «Отправлено» всегда в конце
     const chName = fSort === 'vk' ? 'ВКонтакте' : 'MAX';
@@ -460,12 +489,11 @@ function render() {
   const cs = visible();
   document.getElementById('list').innerHTML = cs.map((c, i) => {
     const msg = tpl(c, c.street);
-    const hook = (c.reviewSnippets || [])[0];
     const prices = (c.prices || []).slice(0, 4).map(p => p.name + ': ' + p.value).join(' · ');
     return `<div class="card ${statusClass(c.st)}" data-id="${c.id}">
       <div class="head">
         <span class="num">№${i + 1}</span>
-        <h3>${esc(c.title)}</h3>
+        <h3><span style="margin-right:6px">${heatTier(c).emoji}</span>${esc(c.title)}</h3>
         <span class="rating"><b>${c.rating ?? '—'}</b> · ${(c.reviews || 0)} отзывов</span>
       </div>
       <div class="addr">${esc(c.fullAddress || '')}</div>
@@ -484,7 +512,6 @@ function render() {
           : (c.phones && c.phones.length ? '<span style="font-size:13px;color:var(--soft)">только телефон: ' + esc(c.phones.join(', ')) + '</span>' : '<span style="font-size:13px;color:var(--soft)">контакт для сообщений не найден</span>')}
       </div>
       ${prices ? `<div class="row-label">Цены</div><div style="font-size:13px">${esc(prices)}</div>` : ''}
-      ${hook ? `<div class="hook"><i>крючок из отзывов:</i> «${esc(hook.slice(0, 220))}…»</div>` : ''}
       <div class="row-label">Сообщение (утверждённый шаблон)</div>
       <textarea data-ta="${c.id}">${esc(msg)}</textarea>
       <div class="actions">
@@ -507,7 +534,9 @@ function renderPult() {
   document.getElementById('pBar').innerHTML =
     STATUSES.map(s => `<div style="width:${(bySt[s] / total * 100).toFixed(1)}%;background:${ST_COLORS[s]}"></div>`).join('');
   document.getElementById('pLegend').innerHTML =
-    STATUSES.map(s => `<span><i style="background:${ST_COLORS[s]}"></i>${s}: <b>${bySt[s]}</b></span>`).join('');
+    STATUSES.map(s => `<span><i style="background:${ST_COLORS[s]}"></i>${s}: <b>${bySt[s]}</b></span>`).join('') +
+    '<br><span style="margin-top:4px;display:inline-block">Тепло: ' +
+    ['🔥','🟡','⚪'].map(e => `${e} <b>${cs.filter(c => heatTier(c).emoji === e).length}</b>`).join(' · ') + '</span>';
   const rows = cs
     .filter(c => c.st !== 'Новый')
     .sort((a, b) => (a.st < b.st ? -1 : 1))
@@ -529,7 +558,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   document.getElementById('view-pult').style.display = t.dataset.tab === 'pult' ? '' : 'none';
 }));
 
-const saveView = () => { try { localStorage.setItem('hw_view', JSON.stringify({ filter, fStatus, fSort })); } catch (e) {} };
+const saveView = () => { try { localStorage.setItem('hw_view', JSON.stringify({ filter, fStatus, fSort, fHeat })); } catch (e) {} };
 
 document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
   document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
@@ -542,6 +571,7 @@ document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', ()
   render();
 }));
 document.getElementById('fStatus').addEventListener('change', e => { fStatus = e.target.value; saveView(); render(); });
+document.getElementById('fHeat').addEventListener('change', e => { fHeat = e.target.value; saveView(); render(); });
 document.getElementById('fSort').addEventListener('change', e => { fSort = e.target.value; saveView(); render(); });
 
 document.getElementById('list').addEventListener('click', async e => {
@@ -586,6 +616,7 @@ async function changeStatus(id, status) {
   DATA.statuses[id] = local[id];
   const c = DATA.companies.find(x => x.id === id);
   c.st = status;
+  c.stUpd = local[id].updated;
   renderCounters();
   renderPult();
   // пишем на компьютер, если он доступен — тогда статус увидят все устройства
