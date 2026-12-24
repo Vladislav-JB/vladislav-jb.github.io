@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Техническое сопровождение и AI-автоматизация бизнеса — Веб-ателье</title>
-<meta name="description" content="Техническое сопровождение малого бизнеса и AI-автоматизация: ИТ-поддержка, сценарии Make и n8n, интеграции через API, боты, AI-ассистенты. Более 20 лет опыта. Работаю по договору, самозанятый.">
-<meta property="og:title" content="Техническое сопровождение и AI-автоматизация — Веб-ателье">
-<meta property="og:description" content="Один технический специалист для ИТ-задач и автоматизации бизнеса: Make, n8n, API, боты, AI-ассистенты.">
-<meta property="og:image" content="https://web-atelie.ru/img/og.jpg">
+<title>ИИ-Ателье — ИИ-ассистенты и автоматизация бизнеса</title>
+<meta name="description" content="ИИ-Ателье: создаём ИИ-ассистентов и автоматизируем процессы малого бизнеса — заявки, документы, отчёты, общение с клиентами. Make, n8n, Telegram-боты, API-интеграции. Диагностика задачи от 1 500 ₽.">
+<meta property="og:title" content="ИИ-Ателье — ИИ-ассистенты и автоматизация бизнеса">
+<meta property="og:description" content="Меньше рутины. Больше возможностей для бизнеса. ИИ-ассистенты, Telegram-боты, Make и n8n, API-интеграции.">
+<meta property="og:image" content="https://web-atelie.ru/img/ai-case-video.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b2a22">
+<link rel="canonical" href="https://web-atelie.ru/ai/">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,111 +19,173 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0b2a22;--bg2:#08201a;--tx:#f3ead0;--ac:#e0bb62;--mut:#a9bcb0;--line:rgba(224,187,98,.35);--b1:#f0d27a;--b2:#b88a2e}
 html{scroll-behavior:smooth}
-body{font-family:Manrope,sans-serif;background:radial-gradient(1200px 800px at 50% 0,#123c30 0%,var(--bg) 45%,var(--bg2) 100%) no-repeat var(--bg2);color:var(--tx);line-height:1.55;overflow-x:hidden}
+body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-header,main,footer{position:relative;z-index:1}
+.pat{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;background-image:url(../img/ai-pattern.svg)}
+.vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1000px 700px at 50% 40%,transparent 45%,rgba(2,14,10,.7))}
+main,header,footer{position:relative;z-index:1}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
 /* header */
 header{position:absolute;top:0;left:0;right:0;z-index:5}
-header .wrap{max-width:1280px;padding:16px 32px;display:flex;align-items:center;gap:28px}
-.logo{display:flex;align-items:center;gap:12px;font:400 28px Forum;color:var(--ac);white-space:nowrap}
-.logo img{height:74px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-.nav{margin-left:auto;display:flex;gap:28px;font-weight:700;font-size:15px;color:var(--mut)}
+header .wrap{max-width:1360px;padding:14px 56px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:13px;font:400 30px Forum;color:var(--ac);white-space:nowrap}
+.logo img{height:80px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.nav{margin-left:auto;display:flex;gap:24px;font-weight:700;font-size:14.5px;color:var(--mut)}
 .nav a{transition:color .2s}
 .nav a:hover{color:var(--ac)}
-.nav-btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:800;font-size:14px;color:var(--bg);background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 0 22px rgba(255,200,90,.25);transition:box-shadow .2s,transform .2s}
+.nav-btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:800;font-size:14px;color:var(--bg);background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 0 22px rgba(255,200,90,.25);transition:box-shadow .2s,transform .2s;white-space:nowrap}
 .nav-btn:hover{box-shadow:0 0 30px rgba(255,200,90,.45);transform:translateY(-1px)}
 
 /* hero */
-.hero{padding:150px 0 70px;text-align:center}
-.crest{width:auto;height:140px;margin:0 auto 18px;filter:drop-shadow(0 0 22px rgba(255,200,90,.35));animation:float 6s ease-in-out infinite}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 70px}
+.crest{width:auto;height:180px;margin-bottom:24px;filter:drop-shadow(0 0 22px rgba(255,200,90,.35));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
-h1{font:400 clamp(40px,5.8vw,82px)/1.04 Forum;letter-spacing:.02em}
+h1{font:400 clamp(40px,5.9vw,86px)/1.04 Forum;letter-spacing:.02em}
 h1 span,h2 span{color:var(--ac)}
-.rule{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--ac);letter-spacing:.22em;font-size:clamp(13px,1.5vw,18px);font-weight:700;text-transform:uppercase}
-.rule:before,.rule:after{content:"";width:clamp(28px,6vw,90px);height:1px;background:var(--ac);flex:none}
-.lead{font-size:clamp(17px,1.7vw,23px);color:var(--mut);margin:24px auto 0;max-width:880px}
-.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-block;padding:18px 32px;border-radius:999px;font-weight:800;font-size:16px;background:linear-gradient(135deg,var(--b1),var(--b2));color:var(--bg);box-shadow:0 0 30px rgba(255,200,90,.35);transition:transform .25s,box-shadow .25s;border:1px solid transparent;cursor:pointer}
+.rule{display:flex;align-items:center;gap:18px;justify-content:center;color:var(--ac);margin-top:8px;letter-spacing:.3em;font-size:clamp(13px,1.55vw,22px);font-weight:700;text-transform:uppercase}
+.rule:before,.rule:after{content:"";width:clamp(30px,8vw,120px);height:1px;background:var(--ac);flex:none}
+.lead{font-size:clamp(17px,1.8vw,25px);color:var(--mut);margin:26px auto 0;max-width:960px}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-block;padding:19px 34px;border-radius:999px;font-weight:800;font-size:16px;background:linear-gradient(135deg,var(--b1),var(--b2));color:var(--bg);box-shadow:0 0 30px rgba(255,200,90,.35);transition:transform .25s,box-shadow .25s;border:1px solid transparent;cursor:pointer}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(255,200,90,.55)}
 .btn.ghost{background:none;color:var(--ac);border:1px solid var(--ac);box-shadow:none}
 .btn.ghost:hover{box-shadow:0 0 26px rgba(224,187,98,.25)}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:28px;font-size:14px;color:var(--mut)}
-.trust span{padding:7px 14px;border:1px solid rgba(224,187,98,.25);border-radius:999px;background:rgba(5,22,17,.45)}
-.trust span:before{content:"✦";color:var(--ac);margin-right:7px;font-size:11px}
 
 /* stats */
 .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(5,22,17,.35)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:28px;padding-bottom:28px;text-align:center}
-.stats b{display:block;font:400 clamp(30px,3.6vw,46px)/1.05 Forum;color:var(--ac)}
+.stats b{display:block;font:400 clamp(28px,3.4vw,44px)/1.05 Forum;color:var(--ac)}
 .stats span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
 
 /* sections */
-section{padding:100px 0}
+section{padding:96px 0}
 .sh{text-align:center;margin-bottom:50px}
-h2{font:400 clamp(36px,4.6vw,60px)/1.06 Forum}
-.sh .rule{font-size:13px;margin-bottom:18px}
-.sh p{color:var(--mut);font-size:18px;margin:18px auto 0;max-width:760px}
+.sh .rule{margin-bottom:20px;font-size:13px;letter-spacing:.24em}
+h2{font:400 clamp(36px,4.8vw,62px)/1.05 Forum}
+.sh p{color:var(--mut);font-size:18px;margin:18px auto 0;max-width:800px}
 
-/* services */
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.svc{border:1px solid var(--line);border-radius:16px;padding:32px 30px;background:rgba(5,22,17,.55);transition:border-color .3s,transform .3s,box-shadow .3s}
-.svc:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 0 34px rgba(255,200,90,.14)}
-.svc .num{font:400 15px Manrope;color:var(--ac);letter-spacing:.22em;font-weight:800}
-.svc h3{font:400 30px Forum;margin:10px 0 10px}
-.svc p{color:var(--mut);font-size:16px}
-.svc ul{list-style:none;margin-top:18px;display:grid;gap:9px}
-.svc li{position:relative;padding-left:22px;color:var(--tx);font-size:15.5px}
-.svc li:before{content:"◆";position:absolute;left:0;top:1px;color:var(--ac);font-size:10px}
-.note{margin-top:28px;text-align:center;color:var(--mut);font-size:16px;border:1px dashed rgba(224,187,98,.3);border-radius:14px;padding:18px 22px;background:rgba(5,22,17,.35)}
-.note b{color:var(--ac);font-weight:700}
+/* auto tasks */
+.auto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.auto{border:1px solid var(--line);border-radius:16px;padding:28px 26px;background:rgba(5,22,17,.55);transition:border-color .3s,transform .3s,box-shadow .3s}
+.auto:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 0 34px rgba(255,200,90,.14)}
+.auto b{display:block;font:400 34px Forum;color:var(--ac);line-height:1;margin-bottom:14px}
+.auto h3{font:400 26px Forum;color:var(--tx);margin-bottom:8px}
+.auto p{color:var(--mut);font-size:15.5px}
+.auto.wide{grid-column:span 1}
+.auto-note{margin-top:28px;text-align:center;color:var(--mut);font-size:16px;border:1px dashed rgba(224,187,98,.3);border-radius:14px;padding:18px 22px;background:rgba(5,22,17,.35)}
+.auto-note b{color:var(--ac);font-weight:700}
+
+/* industries */
+.ind-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.ind{border:1px solid rgba(224,187,98,.25);border-radius:14px;padding:24px 22px;background:rgba(5,22,17,.4)}
+.ind h4{font:400 23px Forum;color:var(--ac);margin-bottom:8px}
+.ind p{color:var(--mut);font-size:15px}
+
+/* solutions */
+.sol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sol{border:1px solid var(--line);border-radius:16px;padding:30px 28px;background:rgba(5,22,17,.55);transition:border-color .3s,transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.sol:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 0 34px rgba(255,200,90,.14)}
+.sol .num{font:400 13px Manrope;color:var(--ac);letter-spacing:.2em;font-weight:800}
+.sol h3{font:400 28px Forum;margin:10px 0 10px}
+.sol p{color:var(--mut);font-size:15.5px}
+.sol ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.sol li{position:relative;padding-left:20px;color:var(--tx);font-size:15px}
+.sol li:before{content:"✦";position:absolute;left:0;top:1px;color:var(--ac);font-size:10px}
+
+/* featured case */
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(5,22,17,.6);margin-bottom:24px;transition:border-color .3s,box-shadow .3s}
+.feat:hover{border-color:var(--ac);box-shadow:0 0 40px rgba(255,200,90,.16)}
+.feat .pic{position:relative;overflow:hidden;background:#051611;min-height:280px}
+.feat .pic img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s}
+.feat:hover .pic img{transform:scale(1.04)}
+.feat .pic .tag{position:absolute;top:18px;left:18px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:linear-gradient(135deg,var(--b1),var(--b2));border-radius:999px;padding:6px 12px}
+.feat .info{padding:38px 36px;display:flex;flex-direction:column;justify-content:center}
+.feat .status{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(224,187,98,.45);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.feat h3{font:400 clamp(28px,2.6vw,38px)/1.1 Forum;color:var(--tx)}
+.feat p{color:var(--mut);font-size:16px;margin-top:14px}
+.feat ul{list-style:none;margin-top:16px;display:grid;gap:7px}
+.feat li{position:relative;padding-left:20px;font-size:15px}
+.feat li:before{content:"✦";position:absolute;left:0;top:1px;color:var(--ac);font-size:10px}
+.feat .go{display:inline-block;margin-top:22px;color:var(--ac);font-weight:800;font-size:15px}
+.feat .go:after{content:" →";transition:margin .2s}
+.feat:hover .go:after{margin-left:5px}
 
 /* cases */
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.case{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(5,22,17,.6);transition:transform .3s,border-color .3s,box-shadow .3s;min-height:230px}
+.case{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(5,22,17,.6);transition:transform .3s,border-color .3s,box-shadow .3s}
 .case:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 0 36px rgba(255,200,90,.18)}
-.case .top{padding:26px 26px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.case .top{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .case .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(224,187,98,.4);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.case .t{padding:18px 26px 26px;display:flex;flex-direction:column;flex:1}
-.case h3{font:400 25px/1.15 Forum;color:var(--tx)}
-.case p{color:var(--mut);font-size:15px;margin-top:10px;flex:1}
-.case .go{display:inline-block;margin-top:18px;color:var(--ac);font-weight:800;font-size:14px}
+.case .st{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid rgba(169,188,176,.35);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.case .t{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
+.case h3{font:400 24px/1.15 Forum;color:var(--tx);margin-bottom:14px}
+.case .row{font-size:14.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+.case .row b{display:block;color:var(--ac);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.case .go{display:inline-block;margin-top:auto;padding-top:18px;color:var(--ac);font-weight:800;font-size:14px}
 .case .go:after{content:" →";transition:margin .2s}
 .case:hover .go:after{margin-left:5px}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
-.st{position:relative;padding:28px 22px;border-top:1px solid var(--ac)}
-.st:before{counter-increment:s;content:counter(s,upper-roman);font:400 40px Forum;color:var(--ac);display:block;margin-bottom:10px}
-.st h3{font:400 24px Forum}
-.st p{color:var(--mut);font-size:15px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.st{position:relative;padding:26px 18px;border-top:1px solid var(--ac)}
+.st:before{counter-increment:s;content:counter(s,upper-roman);font:400 38px Forum;color:var(--ac);display:block;margin-bottom:10px}
+.st h3{font:400 23px Forum}
+.st p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.first-step{margin-top:36px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:28px 30px;background:radial-gradient(500px 260px at 0 0,rgba(224,187,98,.14),transparent 70%),rgba(5,22,17,.55)}
+.first-step .txt{flex:1;min-width:260px}
+.first-step h3{font:400 27px Forum;color:var(--ac);margin-bottom:8px}
+.first-step p{color:var(--tx);font-size:16.5px;max-width:680px}
+.first-step small{display:block;color:var(--mut);font-size:14px;margin-top:8px}
 
 /* prices */
 .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .price-col{border:1px solid var(--line);border-radius:16px;padding:30px 26px;background:rgba(5,22,17,.55);display:flex;flex-direction:column}
-.price-col h3{font:400 26px Forum;color:var(--tx);padding-bottom:16px;border-bottom:1px solid var(--line)}
-.price-col .sub{color:var(--mut);font-size:14px;margin-top:12px;min-height:42px}
+.price-col h3{font:400 27px Forum;color:var(--tx);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.price-col .sub{color:var(--mut);font-size:14px;margin-top:12px;min-height:44px}
 .price-col ul{list-style:none;margin-top:18px;display:grid;gap:0}
 .price-col li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(224,187,98,.18);font-size:15px}
 .price-col li:last-child{border-bottom:0}
-.price-col li span{color:var(--mut)}
+.price-col li span{color:var(--tx)}
+.price-col li small{color:var(--mut);font-size:13px}
 .price-col li b{color:var(--ac);font-weight:800;white-space:nowrap;text-align:right;font-size:15px}
 .price-note{text-align:center;color:var(--mut);font-size:15px;margin-top:24px}
+.includes{margin-top:28px;border:1px solid rgba(224,187,98,.3);border-radius:16px;padding:28px 30px;background:rgba(5,22,17,.45)}
+.includes h3{font:400 26px Forum;color:var(--tx)}
+.includes h3 span{color:var(--ac)}
+.includes .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:18px}
+.includes ul{list-style:none;display:grid;gap:9px}
+.includes li{position:relative;padding-left:22px;font-size:15.5px}
+.includes li:before{content:"✦";position:absolute;left:0;top:1px;color:var(--ac);font-size:10px}
+.includes li b{color:var(--tx);font-weight:700}
+.includes p{color:var(--mut);font-size:15px}
+.includes p b{color:var(--ac)}
 
-/* trust */
+/* guard */
 .guard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:38px}
 .guard div{border:1px solid rgba(224,187,98,.25);border-radius:14px;padding:22px 20px;background:rgba(5,22,17,.4)}
 .guard h4{font:400 20px Forum;color:var(--ac);margin-bottom:6px}
 .guard p{color:var(--mut);font-size:14px}
 
+/* faq */
+.faq{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:rgba(5,22,17,.55);padding:0 24px;transition:border-color .25s}
+.faq details:hover,.faq details[open]{border-color:var(--ac)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;position:relative;font:400 22px/1.25 Forum;color:var(--tx)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--ac);font:400 28px/1 Forum}
+.faq details[open] summary:after{content:"–"}
+.faq details p{color:var(--mut);font-size:16px;padding:16px 0 22px;border-top:1px dashed rgba(224,187,98,.2);line-height:1.6}
+
 /* cta */
 .cta{text-align:center;border:1px solid var(--line);border-radius:18px;padding:64px 28px;background:radial-gradient(600px 300px at 50% 0,rgba(224,187,98,.14),transparent 70%),rgba(5,22,17,.6)}
-.cta img{height:100px;margin:0 auto 18px}
-.cta p{color:var(--mut);font-size:18px;max-width:660px;margin:16px auto 0}
+.cta img{height:110px;margin:0 auto 18px}
+.cta p{color:var(--mut);font-size:18px;max-width:700px;margin:16px auto 0}
+.cta .task-box{display:inline-block;margin:24px auto 0;max-width:760px;padding:18px 24px;border:1px dashed rgba(224,187,98,.35);border-radius:14px;background:rgba(11,42,34,.55);color:var(--tx);font-size:17px}
+.cta .task-box b{color:var(--ac)}
 .cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.cta .small{margin-top:24px;font-size:14px;color:var(--mut)}
+.cta .small{margin-top:24px;font-size:14px;color:var(--mut);line-height:1.7}
 .cta .small a{color:var(--ac);border-bottom:1px solid rgba(224,187,98,.35)}
 
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
@@ -134,222 +197,324 @@ footer .wrap{display:flex;flex-direction:column;gap:8px;align-items:center}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.crest{animation:none}html{scroll-behavior:auto}}
 
+@media (max-width:1100px){
+  .nav{gap:16px;font-size:13.5px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:1000px){
-  .svc-grid{grid-template-columns:minmax(0,1fr)}
+  .auto-grid,.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat{grid-template-columns:minmax(0,1fr)}
   .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .price-grid{grid-template-columns:minmax(0,1fr)}
+  .includes .cols{grid-template-columns:minmax(0,1fr);gap:16px}
   .guard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  header .wrap{padding:14px 24px}
+  header .wrap{padding:14px 24px;gap:16px}
   .nav{display:none}
   .nav-btn{margin-left:auto}
 }
 @media (max-width:640px){
-  .cases,.steps,.guard,.stats .wrap{grid-template-columns:minmax(0,1fr)}
+  .auto-grid,.cases,.sol-grid,.steps,.guard,.ind-grid,.stats .wrap{grid-template-columns:minmax(0,1fr)}
   .logo{font-size:22px}.logo img{height:56px}
-  header .wrap{padding:12px 16px;gap:12px}
+  header .wrap{padding:12px 16px;gap:10px}
   .nav-btn{padding:9px 14px;font-size:13px}
-  .hero{padding:120px 0 50px}.crest{height:110px}
+  .hero{min-height:auto;padding:130px 16px 56px}.crest{height:120px}
   .rule{letter-spacing:.14em;gap:10px}
-  section{padding:66px 0}.wrap{padding:0 16px}
+  section{padding:64px 0}.wrap{padding:0 16px}
   .btn{padding:16px 24px;font-size:15px;width:100%;text-align:center}
-  .hero-actions,.cta .row{flex-direction:column}
-  .svc{padding:26px 22px}
+  .hero-actions,.cta .row{flex-direction:column;align-items:stretch}
+  .auto,.sol{padding:24px 22px}
+  .feat .info{padding:28px 22px}
+  .first-step{padding:24px 20px}
+  .includes{padding:24px 20px}
   .cta{padding:46px 18px}
+  .price-col{padding:26px 20px}
+  .faq details{padding:0 18px}
+  .faq summary{font-size:20px}
 }
 </style>
 </head>
 <body>
+<div class="pat"></div><div class="vig"></div>
+
 <header><div class="wrap">
-  <a class="logo" href="../"><img src="../img/emblem.svg" alt="">Веб-ателье</a>
+  <a class="logo" href="#top"><img src="../img/emblem.svg" alt=""><span>ИИ-Ателье</span></a>
   <nav class="nav">
-    <a href="#services">Услуги</a>
-    <a href="#cases">Кейсы</a>
-    <a href="#prices">Цены</a>
+    <a href="#tasks">Что автоматизируем</a>
+    <a href="#solutions">Решения</a>
+    <a href="#works">Примеры работ</a>
+    <a href="#prices">Стоимость</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Контакты</a>
   </nav>
   <a class="nav-btn" href="https://t.me/mrJB555" target="_blank" rel="noopener">Telegram</a>
 </div></header>
 
-<main>
-<div class="hero"><div class="wrap">
+<main id="top">
+<div class="hero">
   <img class="crest" src="../img/lily3d.png" alt="Золотая лилия">
-  <div class="rule">Техническое сопровождение · AI-автоматизация</div>
-  <h1 style="margin-top:26px">Порядок в технике&nbsp;—<br><span>автоматизация</span> рутины</h1>
-  <p class="lead">Один технический специалист для повседневных ИТ-задач и автоматизации бизнеса. Более 20 лет в ИТ-инфраструктуре и поддержке: от компьютеров и сетей до сценариев Make, n8n и AI-ассистентов.</p>
+  <div class="rule">Интеллектуальные решения для бизнеса</div>
+  <h1 style="margin-top:22px">Меньше рутины.<br><span>Больше возможностей</span> для бизнеса</h1>
+  <p class="lead">Создаём ИИ-ассистентов и автоматизируем процессы, чтобы сотрудники меньше занимались повторяющимися задачами, а вы — больше занимались делом.</p>
   <div class="hero-actions">
     <a class="btn" href="https://t.me/mrJB555" target="_blank" rel="noopener">Обсудить задачу</a>
-    <a class="btn ghost" href="#cases">Посмотреть кейсы</a>
+    <a class="btn ghost" href="#solutions">Посмотреть решения</a>
   </div>
-  <div class="trust">
-    <span>Самозанятый (НПД)</span>
-    <span>Работаю по договору</span>
-    <span>Чек через «Мой налог»</span>
-    <span>Ответ обычно за 1–2 часа</span>
-  </div>
-</div></div>
+</div>
 
 <div class="stats"><div class="wrap">
-  <div><b>20+</b><span>лет в ИТ-инфраструктуре</span></div>
-  <div><b>1–2 ч</b><span>обычно отвечаю в рабочие дни</span></div>
-  <div><b>от 1 500 ₽</b><span>разбор задачи и диагностика</span></div>
-  <div><b>удалённо</b><span>работаю по всей России</span></div>
+  <div><b>20+</b><span>лет в ИТ и автоматизации</span></div>
+  <div><b>1–2 дня</b><span>на демо-прототип решения</span></div>
+  <div><b>0 ₽</b><span>демо-образец до оплаты</span></div>
+  <div><b>от 1 500 ₽</b><span>диагностика и разбор задачи</span></div>
 </div></div>
 
-<section id="services"><div class="wrap">
-  <div class="sh rv"><div class="rule">Два направления · один исполнитель</div><h2>Чем могу <span>помочь</span></h2>
-  <p>Помогаю малым компаниям, которые не могут держать в штате системного администратора и отдельного специалиста по автоматизации.</p></div>
-  <div class="svc-grid">
-    <div class="svc rv">
-      <div class="num">I · ИТ-ПОДДЕРЖКА</div>
-      <h3>Техническая поддержка</h3>
-      <p>Разбираюсь с тем, что перестало работать, и навожу порядок в рабочих инструментах.</p>
-      <ul>
-        <li>Диагностика и устранение сбоев</li>
-        <li>Компьютеры, программы и корпоративные сервисы</li>
-        <li>Учётные записи, доступы и права</li>
-        <li>Сети, периферия, рабочие места</li>
-      </ul>
-    </div>
-    <div class="svc rv">
-      <div class="num">II · АВТОМАТИЗАЦИЯ</div>
-      <h3>Автоматизация процессов</h3>
-      <p>Убираю ручную рутину: заявки, уведомления, отчёты, перенос данных.</p>
-      <ul>
-        <li>Сценарии в Make и n8n без кода</li>
-        <li>Заявки с сайта и из Telegram — в таблицу или CRM</li>
-        <li>Уведомления ответственным сотрудникам</li>
-        <li>Обработка документов, текстов и сводок</li>
-      </ul>
-    </div>
-    <div class="svc rv">
-      <div class="num">III · ИНТЕГРАЦИИ И БОТЫ</div>
-      <h3>Интеграции через API</h3>
-      <p>Связываю сервисы между собой через API и вебхуки, чтобы данные не переносили вручную.</p>
-      <ul>
-        <li>Передача данных между сервисами через API и вебхуки</li>
-        <li>Telegram-боты для заявок и уведомлений</li>
-        <li>Подключение форм и внешних сервисов к сайту</li>
-        <li>Обработка ошибок и контроль результата</li>
-      </ul>
-    </div>
-    <div class="svc rv">
-      <div class="num">IV · AI И НЕЙРОСЕТИ</div>
-      <h3>AI-ассистенты и транскрибация</h3>
-      <p>Проверяю, где ИИ действительно экономит время, и собираю рабочий прототип.</p>
-      <ul>
-        <li>AI-ассистент для сайта или сотрудников</li>
-        <li>Ответы на типовые вопросы клиентов</li>
-        <li>Обработка обращений, текстов и документов</li>
-        <li>Транскрибация звонков и аудиозаписей</li>
-      </ul>
-    </div>
+<!-- 01 -->
+<section id="tasks"><div class="wrap">
+  <div class="sh rv"><div class="rule">01 · Что автоматизируем</div><h2>Задачи <span>малого бизнеса</span></h2>
+  <p>Не продаём «нейросети ради нейросетей». Сначала разбираю процесс и показываю, где автоматизация действительно окупится, а где проще оставить как есть.</p></div>
+  <div class="auto-grid">
+    <div class="auto rv"><b>01</b><h3>Заявки и обращения</h3><p>Письма, сообщения из Telegram и формы с сайта попадают в одно место, сортируются по теме и не теряются в чатах.</p></div>
+    <div class="auto rv"><b>02</b><h3>ИИ-консультанты и чат-боты</h3><p>Отвечают клиентам на типовые вопросы днём и ночью, уточняют детали и передают заявку ответственному сотруднику.</p></div>
+    <div class="auto rv"><b>03</b><h3>Документы</h3><p>Договоры, счета, накладные, заявки: извлекаю данные из файлов и фото, раскладываю по таблицам и папкам без ручного переноса.</p></div>
+    <div class="auto rv"><b>04</b><h3>Отчёты и перенос данных</h3><p>Собираю данные из таблиц, CRM и сайта в один отчёт по расписанию — вместо копирования между окнами.</p></div>
+    <div class="auto rv"><b>05</b><h3>Уведомления и рабочие процессы</h3><p>Напоминания о заказах, оплатах и сроках, согласование заявок, связанные сценарии между сервисами и людьми.</p></div>
+    <div class="auto rv"><b>06</b><h3>Видео и контент</h3><p>Отдельное направление: ИИ-ролики для рекламы и презентаций, карточки товаров и визуал без фотостудии.</p></div>
   </div>
-  <div class="note rv"><b>Не предлагаю внедрять нейросети ради нейросетей.</b> Сначала разбираю процесс и показываю, где автоматизация действительно окупится, а где проще оставить как есть.</div>
+  <div class="auto-note rv"><b>Не уверены, что можно автоматизировать?</b> Опишите одну рутинную задачу — разберу процесс и честно скажу, стоит ли её автоматизировать.</div>
+
+  <div class="sh rv" style="margin-bottom:0;margin-top:80px"><div class="rule">Кому подходит</div><h2>Примеры задач <span>по отраслям</span></h2></div>
+  <div class="ind-grid">
+    <div class="ind rv"><h4>Интернет-магазины</h4><p>Обработка заказов и обращений, статусы доставки, ответы на вопросы о товарах.</p></div>
+    <div class="ind rv"><h4>Сервисные компании</h4><p>Запись клиентов, напоминания о визите, сбор отзывов и уведомления мастерам.</p></div>
+    <div class="ind rv"><h4>Оптовая торговля</h4><p>Обработка заявок, счетов и прайсов, перенос данных из документов в таблицы.</p></div>
+    <div class="ind rv"><h4>Небольшие офисы</h4><p>Отчёты, таблицы, документооборот и внутренние ИИ-ассистенты для сотрудников.</p></div>
+  </div>
 </div></section>
 
-<section id="cases"><div class="wrap">
-  <div class="sh rv"><div class="rule">Реальные проекты · ссылки на демо</div><h2>Примеры <span>работ</span></h2></div>
+<!-- 02 -->
+<section id="solutions"><div class="wrap">
+  <div class="sh rv"><div class="rule">02 · Наши решения</div><h2>Решения <span>под задачу</span></h2>
+  <p>Подбираю не модную технологию, а тот способ, который проще поддерживать и дешевле эксплуатировать в вашем случае.</p></div>
+  <div class="sol-grid">
+    <div class="sol rv">
+      <div class="num">01</div><h3>AI-ассистенты</h3>
+      <p>ИИ-помощник для клиентов или сотрудников: отвечает по вашим материалам и правилам, передаёт заявки дальше.</p>
+      <ul><li>Ассистент для сайта и мессенджеров</li><li>Внутренний помощник для сотрудников</li><li>Ответы по базе знаний и скриптам</li></ul>
+    </div>
+    <div class="sol rv">
+      <div class="num">02</div><h3>Telegram-боты</h3>
+      <p>Бот для заявок, записи, каталога или уведомлений команды — вместо переписки с каждым клиентом вручную.</p>
+      <ul><li>Приём заявок и запись</li><li>Уведомления сотрудникам и клиентам</li><li>Мини-приложения: каталог, заказ</li></ul>
+    </div>
+    <div class="sol rv">
+      <div class="num">03</div><h3>Make и n8n</h3>
+      <p>Сценарии автоматизации, которые связывают формы, почту, таблицы, Telegram и другие сервисы — работают по расписанию и событиям.</p>
+      <ul><li>Заявки → таблица / CRM / уведомление</li><li>Отчёты и рассылки по расписанию</li><li>Обработка документов и файлов</li></ul>
+    </div>
+    <div class="sol rv">
+      <div class="num">04</div><h3>API-интеграции</h3>
+      <p>Прямая связь между сервисами, когда готовых коннекторов нет: обмен данными, вебхуки, синхронизация.</p>
+      <ul><li>Обмен данными между системами</li><li>Вебхуки и обработка событий</li><li>Проверка API и ограничений до оценки</li></ul>
+    </div>
+    <div class="sol rv">
+      <div class="num">05</div><h3>Автоматизация сайтов</h3>
+      <p>Сайт перестаёт быть витриной и начинает работать: формы уходят в обработку, контент обновляется сам, чат отвечает.</p>
+      <ul><li>Формы → Telegram, почта, таблица</li><li>Сайт на автопилоте: контент собирает ИИ-агент</li><li>Чат-ассистент на существующем сайте</li></ul>
+    </div>
+    <div class="sol rv">
+      <div class="num">06</div><h3>ИИ-видео и визуал</h3>
+      <p>Креативное направление для рекламы и презентаций: ролики, карточки товаров и баннеры без съёмки и фотостудии.</p>
+      <ul><li>Ролики 15–60 сек для рекламы и соцсетей</li><li>Карточки товаров и баннеры</li><li>Обложки, превью, презентации</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section id="works"><div class="wrap">
+  <div class="sh rv"><div class="rule">03 · Примеры работ</div><h2>Примеры решений <span>и прототипы</span></h2>
+  <p>Демонстрации, прототипы, описание задач и принципа работы. У каждого проекта честно указан статус: что уже выполнено, а что — демо-прототип.</p></div>
+
+  <a class="feat rv" href="https://web-atelie.ru/video-vystavka/" target="_blank" rel="noopener">
+    <div class="pic"><span class="tag">ИИ-видео</span><img src="../img/case-video-still.jpg" alt="Кадр из видеоролика для выставки" loading="lazy"></div>
+    <div class="info">
+      <span class="status">Выполненный проект</span>
+      <h3>Ролик для выставки</h3>
+      <p>Задача: сделать презентационный ролик для выставочного стенда без съёмочной команды. Показать производство на экране и объяснить, чем занимается компания.</p>
+      <ul>
+        <li>Сценарий, кадры, монтаж и звук на базе ИИ-генерации видео</li>
+        <li>Формат 16:9, 1920×1080, длительность 60 секунд</li>
+        <li>Готов к показу на экране стенда и в презентациях</li>
+      </ul>
+      <span class="go">Посмотреть страницу проекта</span>
+    </div>
+  </a>
+
   <div class="cases">
     <a class="case rv" href="https://vladislav-jb.github.io/ai-assistent/" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">AI · Make</span></div>
-      <div class="t"><h3>ИИ-ассистент для сайта</h3><p>Отвечает на вопросы клиентов компании и передаёт заявки в Make для обработки.</p><span class="go">Открыть проект</span></div>
-    </a>
-    <a class="case rv" href="https://vladislav-jb.github.io/ai_assistant_for_IT_requests/" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">AI · ИТ</span></div>
-      <div class="t"><h3>ИИ-ассистент для ИТ-запросов</h3><p>Помогает сотрудникам быстрее решать типовые технические вопросы.</p><span class="go">Открыть проект</span></div>
+      <div class="top"><span class="tag">AI · Make</span><span class="st">Демо-прототип</span></div>
+      <div class="t">
+        <h3>ИИ-ассистент для сайта</h3>
+        <div class="row"><b>Задача</b>Отвечать на вопросы клиентов и передавать заявки.</div>
+        <div class="row"><b>Что показано</b>Диалог, логика обработки и передача данных в Make.</div>
+        <span class="go">Открыть демо</span>
+      </div>
     </a>
     <a class="case rv" href="https://vladislav-jb.github.io/transcription-of-calls/" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">Make · Whisper</span></div>
-      <div class="t"><h3>Транскрибация звонков</h3><p>Расшифровка переговоров на базе Make: контроль качества и разбор звонков.</p><span class="go">Открыть проект</span></div>
+      <div class="top"><span class="tag">Make · Whisper</span><span class="st">Демо-прототип</span></div>
+      <div class="t">
+        <h3>Автоматизация через Make и Whisper</h3>
+        <div class="row"><b>Задача</b>Преобразование аудиозаписей в текст.</div>
+        <div class="row"><b>Что показано</b>Исходное аудио, результат распознавания и схема сценария.</div>
+        <span class="go">Открыть демо</span>
+      </div>
+    </a>
+    <a class="case rv" href="https://vladislav-jb.github.io/ai_assistant_for_IT_requests/" target="_blank" rel="noopener">
+      <div class="top"><span class="tag">AI · ИТ</span><span class="st">Демо-прототип</span></div>
+      <div class="t">
+        <h3>ИИ-ассистент для ИТ-запросов</h3>
+        <div class="row"><b>Задача</b>Помогать сотрудникам с типовыми техническими вопросами.</div>
+        <div class="row"><b>Что показано</b>Пример обращения и ответ ассистента.</div>
+        <span class="go">Открыть демо</span>
+      </div>
+    </a>
+    <a class="case rv" href="https://web-atelie.ru/ai-novosti/" target="_blank" rel="noopener">
+      <div class="top"><span class="tag">ИИ-агент · сайт</span><span class="st">Демо-проект</span></div>
+      <div class="t">
+        <h3>Новости «Сводка»</h3>
+        <div class="row"><b>Задача</b>Показать сайт, который наполняется без ручной работы.</div>
+        <div class="row"><b>Что показано</b>ИИ-агент собирает новости и обновляет ленту по расписанию.</div>
+        <span class="go">Открыть демо</span>
+      </div>
     </a>
     <a class="case rv" href="https://web-atelie.ru/mini-apps/" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">Telegram</span></div>
-      <div class="t"><h3>Telegram Mini Apps</h3><p>Магазин цифровых товаров, онлайн-запись и каталог — прямо внутри Telegram.</p><span class="go">Открыть проект</span></div>
-    </a>
-    <a class="case rv" href="https://vladislav-jb.github.io/computer-vision/" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">CV · Python</span></div>
-      <div class="t"><h3>Компьютерное зрение</h3><p>Проекты видеоаналитики и распознавания изображений на Python.</p><span class="go">Открыть проект</span></div>
-    </a>
-    <a class="case rv" href="https://github.com/Vladislav-JB/vakansii-parser" target="_blank" rel="noopener">
-      <div class="top"><span class="tag">Python · Telegram</span></div>
-      <div class="t"><h3>Парсер Telegram-вакансий</h3><p>Собирает вакансии из каналов по расписанию, фильтрует и присылает уведомления.</p><span class="go">Открыть проект</span></div>
+      <div class="top"><span class="tag">Telegram · Mini Apps</span><span class="st">Демо-проекты</span></div>
+      <div class="t">
+        <h3>Telegram Mini Apps</h3>
+        <div class="row"><b>Задача</b>Дать клиенту каталог, запись или заказ прямо внутри Telegram.</div>
+        <div class="row"><b>Что показано</b>Магазин цифровых товаров, онлайн-запись и каталог.</div>
+        <span class="go">Открыть демо</span>
+      </div>
     </a>
   </div>
 </div></section>
 
+<!-- 04 -->
 <section id="how"><div class="wrap">
-  <div class="sh rv"><div class="rule">От задачи до результата</div><h2>Как проходит <span>работа</span></h2></div>
+  <div class="sh rv"><div class="rule">04 · Как работаем</div><h2>От задачи <span>до внедрения</span></h2></div>
   <div class="steps">
-    <div class="st rv"><h3>Задача</h3><p>Пишете в Telegram и описываете процесс в 2–3 предложениях: что сейчас делается вручную или что не работает.</p></div>
-    <div class="st rv"><h3>Разбор</h3><p>Задаю уточняющие вопросы, предлагаю решение и называю срок и стоимость до начала работ.</p></div>
-    <div class="st rv"><h3>Работа</h3><p>Настраиваю, проверяю на тестовых данных и показываю результат. Правки по согласованию — в процессе.</p></div>
-    <div class="st rv"><h3>Сдача</h3><p>Передаю готовый результат и короткую инструкцию. При необходимости беру на сопровождение.</p></div>
+    <div class="st rv"><h3>Задача</h3><p>Описываете один процесс, который сейчас делаете вручную: что происходит и где теряется время.</p></div>
+    <div class="st rv"><h3>Анализ</h3><p>Разбираю процесс, проверяю доступность API и сервисов, предлагаю вариант автоматизации и смету.</p></div>
+    <div class="st rv"><h3>Прототип</h3><p>Собираю работающий прототип на тестовых данных — можно посмотреть и потрогать до полного внедрения.</p></div>
+    <div class="st rv"><h3>Тестирование</h3><p>Проверяем сценарий на реальных примерах, правим формулировки, формулы и обработку ошибок.</p></div>
+    <div class="st rv"><h3>Внедрение</h3><p>Подключаю к рабочим сервисам, передаю инструкцию и остаюсь на связи для доработок.</p></div>
+  </div>
+
+  <div class="first-step rv">
+    <div class="txt">
+      <h3>Первый шаг — одна задача</h3>
+      <p>Опишите одну задачу, которую сейчас выполняете вручную. Я разберу процесс, предложу вариант автоматизации и оценю объём работ.</p>
+      <small>Диагностика задачи — от 1 500 ₽ · 30–60 минут · план решения и оценка объёма</small>
+    </div>
+    <a class="btn" href="https://t.me/mrJB555" target="_blank" rel="noopener">Написать в Telegram</a>
   </div>
 </div></section>
 
+<!-- 05 -->
 <section id="prices"><div class="wrap">
-  <div class="sh rv"><div class="rule">Ориентиры · стоимость фиксируем до старта</div><h2>Стоимость <span>работ</span></h2>
-  <p>Цены ниже — ориентир для старта. Точная сумма зависит от объёма, числа сервисов и срочности; она фиксируется после короткого разбора задачи.</p></div>
+  <div class="sh rv"><div class="rule">05 · Стоимость</div><h2>Понятные <span>стартовые цены</span></h2>
+  <p>Ниже — ориентиры и состав работ. Точная сумма зависит от объёма, числа сервисов и срочности; она фиксируется после короткого разбора задачи.</p></div>
   <div class="price-grid">
     <div class="price-col rv">
-      <h3>Разовая помощь</h3>
-      <div class="sub">Когда нужно решить конкретную задачу или получить второе мнение.</div>
+      <h3>Старт</h3>
+      <div class="sub">Когда нужно понять, что автоматизировать в первую очередь.</div>
       <ul>
-        <li><span>Диагностика / консультация<br><small style="color:var(--mut)">30–60 минут, план решения</small></span><b>1 500–3 000 ₽</b></li>
-        <li><span>Разовая задача<br><small style="color:var(--mut)">до 2–3 часов, результат</small></span><b>от 3 000 ₽</b></li>
-        <li><span>Доработка сайта<br><small style="color:var(--mut)">HTML, CSS, JS, формы, API</small></span><b>от 1 500 ₽</b></li>
+        <li><span>Диагностика задачи<br><small>30–60 минут, план решения, оценка объёма</small></span><b>от 1 500 ₽</b></li>
+        <li><span>Разовая задача<br><small>до 2–3 часов, результат</small></span><b>от 3 000 ₽</b></li>
+        <li><span>Доработка сайта<br><small>HTML, CSS, JS, формы, API</small></span><b>от 1 500 ₽</b></li>
+        <li><span>Транскрибация аудио<br><small>настройка обработки записей</small></span><b>от 3 000 ₽</b></li>
       </ul>
     </div>
     <div class="price-col rv">
-      <h3>Пакеты и сопровождение</h3>
-      <div class="sub">Для регулярных задач и спокойного тыла без штатного системного администратора.</div>
-      <ul>
-        <li><span>Пакет часов — 5 ч<br><small style="color:var(--mut)">1 600 ₽ за час</small></span><b>от 8 000 ₽</b></li>
-        <li><span>Пакет часов — 10 ч<br><small style="color:var(--mut)">1 500 ₽ за час</small></span><b>от 15 000 ₽</b></li>
-        <li><span>Ежемесячное сопровождение<br><small style="color:var(--mut)">8–10 часов в месяц, реакция до 4 рабочих часов</small></span><b>от 15 000 ₽/мес</b></li>
-      </ul>
-    </div>
-    <div class="price-col rv">
-      <h3>Автоматизация и AI</h3>
+      <h3>Автоматизация и ИИ</h3>
       <div class="sub">Один согласованный процесс, интеграция или рабочий прототип.</div>
       <ul>
-        <li><span>Сценарий в Make / n8n<br><small style="color:var(--mut)">настройка, тест, инструкция</small></span><b>от 5 000 ₽</b></li>
-        <li><span>Интеграция через API<br><small style="color:var(--mut)">обмен данными, обработка ошибок</small></span><b>от 8 000 ₽</b></li>
-        <li><span>Прототип AI-ассистента<br><small style="color:var(--mut)">сценарий, промпт, подключение, тест</small></span><b>от 15 000 ₽</b></li>
-        <li><span>Транскрибация аудио<br><small style="color:var(--mut)">настройка обработки записей</small></span><b>от 3 000 ₽</b></li>
+        <li><span>Сценарий в Make / n8n<br><small>настройка, тест, инструкция</small></span><b>от 5 000 ₽</b></li>
+        <li><span>Интеграция через API<br><small>обмен данными, обработка ошибок</small></span><b>от 8 000 ₽</b></li>
+        <li><span>Telegram-бот<br><small>заявки, запись или уведомления</small></span><b>от 10 000 ₽</b></li>
+        <li><span>Прототип ИИ-ассистента<br><small>базовый состав — ниже</small></span><b>от 15 000 ₽</b></li>
+      </ul>
+    </div>
+    <div class="price-col rv">
+      <h3>Креатив и сопровождение</h3>
+      <div class="sub">Контент для рекламы и спокойный тыл после запуска.</div>
+      <ul>
+        <li><span>Вертикальный ролик 15–30 сек<br><small>сценарий, кадры, монтаж</small></span><b>от 5 000 ₽</b></li>
+        <li><span>Презентационный ролик до 60 сек<br><small>16:9, звук, обложка</small></span><b>от 10 000 ₽</b></li>
+        <li><span>Карточка товара / баннер<br><small>из ваших фото</small></span><b>от 700 ₽</b></li>
+        <li><span>Пакет часов — 5 ч<br><small>доработки и сопровождение</small></span><b>от 8 000 ₽</b></li>
       </ul>
     </div>
   </div>
-  <p class="price-note">Для нового клиента первый шаг — короткая диагностика задачи: так обе стороны понимают объём и результат до оплаты.</p>
+
+  <div class="includes rv">
+    <h3>Что входит в <span>базовый прототип ИИ-ассистента</span> за 15 000 ₽</h3>
+    <div class="cols">
+      <ul>
+        <li><b>Один сценарий</b> — одна задача ассистента: консультация по вашим материалам, ответы на вопросы или приём заявок.</li>
+        <li><b>Одна модель</b> — подбираю подходящую модель под задачу и стоимость ответа.</li>
+        <li><b>Один канал подключения</b> — сайт, Telegram или другой согласованный канал.</li>
+        <li><b>Тестирование</b> — проверка на ваших примерах вопросов и правка формулировок.</li>
+        <li><b>Инструкция</b> — короткое руководство: как пользоваться и что менять самостоятельно.</li>
+      </ul>
+      <p><b>Что оценивается отдельно:</b> несколько сценариев и каналов, интеграции с CRM, 1С и другими системами, сложная логика обработки заявок и документов. Объём и стоимость фиксируем до начала работ.</p>
+    </div>
+  </div>
+
+  <p class="price-note">Для нового клиента первый шаг — диагностика задачи: так обе стороны понимают объём и результат до оплаты.</p>
 
   <div class="guard">
     <div class="rv"><h4>Договор и чек</h4><p>Объём, срок и стоимость фиксируем до начала работ. По запросу работаю по договору, чек через «Мой налог».</p></div>
     <div class="rv"><h4>Порядок оплаты</h4><p>Небольшие задачи — предоплата 50–100%. Проекты — поэтапно: аванс за этап, остаток после сдачи.</p></div>
-    <div class="rv"><h4>Конфиденциальность</h4><p>Не передаю доступы и данные третьим лицам. По запросу подписываю NDA.</p></div>
+    <div class="rv"><h4>Конфиденциальность</h4><p>Доступы и данные не передаю третьим лицам. По запросу подписываю NDA.</p></div>
     <div class="rv"><h4>Сроки ответа</h4><p>Рабочие дни, обычно в течение 1–2 часов. Срочные задачи — по отдельной договорённости.</p></div>
   </div>
 </div></section>
 
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sh rv"><div class="rule">Частые вопросы</div><h2>Отвечаем <span>честно</span></h2></div>
+  <div class="faq">
+    <details class="rv"><summary>Нужно ли покупать подписки на нейросети?</summary><p>Обычно нет: оплата идёт по мере использования API, и расходы на модели мы согласуем заранее. Ключи оформляются на вас, аккаунты остаются вашими. Если удобнее подключить уже оплаченную подписку — обсудим на диагностике.</p></details>
+    <details class="rv"><summary>Можно ли подключить ИИ к существующему сайту?</summary><p>Часто да: нужен доступ к коду, админке или возможность добавить виджет. После проверки вашего сайта скажу точно, что получится сделать без переделки, а что придётся доработать.</p></details>
+    <details class="rv"><summary>Можно ли автоматизировать работу с 1С и CRM?</summary><p>Зависит от конкретной системы и её редакции: проверяю наличие API, вебхуков или обмена файлами. Не обещаю интеграцию до проверки ограничений — если штатных способов нет, предложу обходной вариант или честно скажу, что задача нецелесообразна.</p></details>
+    <details class="rv"><summary>Где будут храниться данные?</summary><p>В ваших аккаунтах и сервисах: таблицы, CRM, Telegram, выбранные вами нейросети. Передаю доступы только тем сервисам, которые участвуют в сценарии, не передаю данные третьим лицам и по запросу подписываю NDA.</p></details>
+    <details class="rv"><summary>Сколько стоит внедрение?</summary><p>Ориентиры есть в разделе «Стоимость»: диагностика — от 1 500 ₽, сценарий Make/n8n — от 5 000 ₽, прототип ИИ-ассистента — от 15 000 ₽. Точная сумма зависит от объёма и фиксируется до начала работ.</p></details>
+    <details class="rv"><summary>Кто сопровождает решение после запуска?</summary><p>Я же: отвечаю на вопросы, помогаю с доработками и правками. По желанию можно взять пакет часов или ежемесячное сопровождение — с реакцией в течение рабочего дня и приоритетом по задачам.</p></details>
+  </div>
+</div></section>
+
+<!-- 06 -->
 <section id="contact"><div class="wrap">
   <div class="cta rv">
     <img src="../img/lily3d.png" alt="">
     <h2>Обсудим <span>вашу задачу</span></h2>
-    <p>Опишите процесс в 2–3 предложениях. Отвечу в рабочие дни, обычно в течение 1–2 часов, и подскажу, что можно автоматизировать в первую очередь.</p>
+    <p>Опишите один процесс, который хотите упростить. Отвечу в рабочие дни, обычно в течение 1–2 часов.</p>
+    <div class="task-box">«Опишите одну задачу, которую сейчас выполняете вручную. <b>Я разберу процесс, предложу вариант автоматизации и оценю объём работ.</b>»</div>
     <div class="row">
       <a class="btn" href="https://t.me/mrJB555" target="_blank" rel="noopener">Telegram @mrJB555</a>
       <a class="btn ghost" href="mailto:mr.jb555@gmail.com">mr.jb555@gmail.com</a>
       <a class="btn ghost" href="tel:+79037117241">8-903-711-7241</a>
     </div>
-    <div class="small">Самозанятый (НПД) · работаю по договору · чек через «Мой налог»<br>Портфолио и резюме: <a href="https://web-atelie.ru/Resume/" target="_blank" rel="noopener">web-atelie.ru/Resume</a></div>
+    <div class="small">Самозанятый (НПД) · работаю по договору · чек через «Мой налог»<br><a href="https://web-atelie.ru/">Веб-Ателье</a> · Портфолио и резюме: <a href="https://web-atelie.ru/Resume/" target="_blank" rel="noopener">web-atelie.ru/Resume</a></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div>© 2026 Веб-ателье · web-atelie.ru</div>
-  <div><a href="../">← На главную</a> · <a href="https://t.me/mrJB555" target="_blank" rel="noopener">Telegram @mrJB555</a> · <a href="mailto:mr.jb555@gmail.com">mr.jb555@gmail.com</a></div>
+  <div>© 2026 ИИ-Ателье · web-atelie.ru</div>
+  <div><a href="https://web-atelie.ru/">Веб-Ателье</a> · <a href="https://t.me/mrJB555" target="_blank" rel="noopener">Telegram @mrJB555</a> · <a href="mailto:mr.jb555@gmail.com">mr.jb555@gmail.com</a></div>
 </div></footer>
 
 <script>
