@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_preview.html
+Disallow: /_mob.html
+Disallow: /concepts/
+
+Sitemap: https://web-atelie.ru/sitemap.xml
